@@ -1,0 +1,69 @@
+# Paths are resolved from project_root. This file lives three levels below the
+# repository root, so the default works whether the command is launched from
+# the repository root or from code/business_entity_resolution.
+project_root: ../../..
+data:
+  dataset_dir: dataset
+  interim_dir: data/interim
+  candidates_dir: data/candidates
+  features_dir: data/features
+
+stage_0:
+  batch_size_bytes: 67108864
+  parquet_row_group_size: 250000
+  parquet_compression: zstd
+  parquet_compression_level: 3
+  overwrite: false
+
+stage_1:
+  batch_rows: 25000
+  workers: 8
+  max_pending_batches: 16
+  progress_interval_seconds: 5
+  parquet_row_group_size: 250000
+  parquet_compression: zstd
+  parquet_compression_level: 3
+  token_dictionary_min_count: 2
+  token_dictionary_min_confidence: 0.70
+
+stage_2:
+  batch_rows: 20000
+  progress_interval_seconds: 5
+  min_available_memory_gb: 4
+  max_candidates_per_s1: 30
+  exact_max_block_size: 50
+  parquet_compression: zstd
+  parquet_compression_level: 3
+  duckdb_memory_limit: 4GB
+  duckdb_threads: 8
+  enforce_acceptance: false
+  acceptance_pair_completeness: 0.995
+  acceptance_country_completeness: 0.99
+  tfidf:
+    enabled: true
+    max_features: 350000
+    min_df: 2
+    max_df: 0.995
+    name_top_k_per_source: 12
+    address_top_k_per_source: 6
+    name_min_score: 0.08
+    address_min_score: 0.10
+    ngram_min: 3
+    ngram_max: 4
+    threads: 8
+  dense:
+    enabled: false
+    # When enabled, provide {split}_dense_edges.parquet in data/candidates
+    # with: s1_id, cand_id, ann_cos, ann_rank.
+
+stage_3:
+  batch_rows: 20000
+  workers: 8
+  max_pending_batches: 16
+  progress_interval_seconds: 5
+  parquet_row_group_size: 250000
+  parquet_compression: zstd
+  parquet_compression_level: 3
+  rare_token_idf_threshold: 8.0
+  duckdb_memory_limit: 8GB
+  duckdb_threads: 8

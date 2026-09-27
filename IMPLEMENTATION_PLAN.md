@@ -3,7 +3,7 @@
 ML Challenge 2026. Match every Source 1 (S1) business to its records in Source 2 (S2) and Source 3 (S3).
 Scored by **macro F0.5** per S1 entity, with singletons included.
 
-> Diagrams are written in Mermaid. They render on GitHub, in VS Code (with the *Markdown Preview Mermaid Support* extension), and in most Markdown viewers.
+> Diagrams are written in Mermaid. They render on GitHub, in VS Code (with the *Markdown Preview Mermaid Support* extension), and in most Markdown  viewers.
 
 ---
 

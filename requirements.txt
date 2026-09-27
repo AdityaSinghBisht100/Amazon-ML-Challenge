@@ -1,0 +1,13 @@
+numpy==2.2.6
+pyarrow==25.0.0
+PyYAML==6.0.1
+pytest==8.2.2
+anyascii==0.3.3
+indic-transliteration==2.3.75
+jellyfish==1.2.1
+duckdb==1.4.1
+rapidfuzz==3.9.3
+sparse-dot-topn==1.1.5
+scikit-learn==1.5.2
+scipy==1.14.1
+psutil==5.9.8
